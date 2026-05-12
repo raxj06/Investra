@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { saveAuth } from '../../auth';
+import apiClient from '../../api/axios';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -17,22 +18,17 @@ function Login() {
     }
 
     try {
-      const response = await fetch('http://localhost:3002/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), password }),
+      const response = await apiClient.post('/auth/login', {
+        email: email.trim(),
+        password
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Login failed');
-      }
+      const data = response.data;
 
       saveAuth({ token: data.token, user: data.user });
       window.location.href = `http://localhost:3001/?token=${data.token}`;
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message || 'Login failed');
     }
   };
 

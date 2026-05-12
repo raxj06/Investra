@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import Dashboard from "./Dashboard";
-import apiClient from "../../services/api";
+import apiClient from "../../api/axios";
 
 const Home = () => {
   // Extract token immediately to avoid race conditions with child components' useEffects

@@ -22,7 +22,7 @@ import SecurityIcon from '@mui/icons-material/Security';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import DescriptionIcon from '@mui/icons-material/Description';
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUser';
-import apiClient from '../../services/api';
+import apiClient from "../../api/axios";
 import { useNavigate, useLocation } from 'react-router-dom';
 
 const Account = () => {

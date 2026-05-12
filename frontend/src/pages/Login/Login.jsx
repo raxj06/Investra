@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { saveAuth } from '../../services/authService';
+import apiClient from '../../api/axios';
 import '../../styles/login/Login.css';
 
 function Login() {
@@ -19,22 +20,17 @@ function Login() {
     }
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_BASE || 'http://localhost:3002/api'}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), password }),
+      const response = await apiClient.post('/auth/login', {
+        email: email.trim(),
+        password
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Login failed');
-      }
+      const data = response.data;
 
       saveAuth({ token: data.token, user: data.user });
       navigate('/dashboard');
     } catch (err) {
-      setError(err.message);
+      setError(err.response?.data?.message || err.message || 'Login failed');
     }
   };
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import apiClient from "../../services/api";
+import apiClient from "../../api/axios";
 import { VerticalGraph } from "../../components/common/VerticalGraph";
 
 const Holdings = () => {

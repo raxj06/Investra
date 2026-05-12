@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import apiClient from "../../services/api";
+import apiClient from "../../api/axios";
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import SmartphoneIcon from '@mui/icons-material/Smartphone';
