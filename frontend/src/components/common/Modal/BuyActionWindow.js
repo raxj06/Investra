@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import apiClient from "../../../services/api";
+import apiClient from "../../../api/axios";
 import GeneralContext from "../../../context/GeneralContext";
 
 const BuyActionWindow = ({ uid, mode = "BUY" }) => {

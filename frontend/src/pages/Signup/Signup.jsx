@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import apiClient from '../../api/axios';
 import '../../styles/signup/Signup.css';
 import '../../styles/login/Login.css'; // Reusing some shared form styles
 
@@ -23,26 +24,18 @@ function Signup() {
     }
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_BASE || 'http://localhost:3002/api'}/auth/signup`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
-          username: fullName.trim(), 
-          email: email.trim(), 
-          password 
-        }),
+      const response = await apiClient.post('/auth/signup', {
+        username: fullName.trim(),
+        email: email.trim(),
+        password
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || 'Signup failed');
-      }
+      const data = response.data;
 
       setSuccess('Account created successfully. Redirecting to login...');
       setTimeout(() => navigate('/login'), 1500);
     } catch (apiError) {
-      setError(apiError.message || 'Signup failed. Please try again.');
+      setError(apiError.response?.data?.message || apiError.message || 'Signup failed. Please try again.');
     }
 
   };

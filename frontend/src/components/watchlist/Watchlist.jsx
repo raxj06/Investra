@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import apiClient from "../../services/api";
+import apiClient from "../../api/axios";
 import { DoughnutChart } from "../common/DoughnoutChart";
 import WatchlistItem from "./WatchlistItem";
 import '../../styles/watchlist/Watchlist.css';

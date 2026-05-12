@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import apiClient from "../../services/api";
+import apiClient from "../../api/axios";
 
 const Orders = () => {
   const [allOrders, setAllOrders] = useState([]);

@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const BASE_URL = process.env.REACT_APP_API_BASE || 'http://localhost:3002/api';
+const BASE_URL = (import.meta.env && import.meta.env.VITE_API_BASE_URL) || 'http://localhost:3002/api';
 const STORAGE_TOKEN = 'trade_token';
 const STORAGE_USER = 'trade_user';
 const LEGACY_STORAGE_TOKEN = 'zerodha_token';
